@@ -10,6 +10,7 @@ const authRoutes = require('./routes/authRoutes')
 const alertRoutes = require('./routes/alerteRoutes')
 const sensorRoutes = require('./routes/sensorRoutes')
 const storageRoutes = require('./routes/storageRoutes')
+const contactRoutes = require('./routes/contactRoutes')
 
 dotenv.config()
 
@@ -23,6 +24,23 @@ if (process.env.NODE_ENV !== 'production') {
 	app.use(morgan('dev'))
 }
 
+app.get('/', (req, res) => {
+	res.json({
+		status: 'ok',
+		service: 'StorageSphere Backend API',
+		version: '1.0.0',
+		endpoints: {
+			health: '/api/health',
+			auth: '/api/auth',
+			storage: '/api/storage',
+			sensor: '/api/sensor',
+			alerts: '/api/alerts',
+			contact: '/api/contact',
+		},
+		timestamp: new Date().toISOString(),
+	})
+})
+
 app.get('/api/health', (req, res) => {
 	res.json({
 		status: 'ok',
@@ -35,6 +53,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/storage', storageRoutes)
 app.use('/api/sensor', sensorRoutes)
 app.use('/api/alerts', alertRoutes)
+app.use('/api/contact', contactRoutes)
 
 app.use(notFound)
 app.use(errorHandler)

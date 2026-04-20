@@ -156,6 +156,21 @@ def run_prediction(input_row: PredictionInput) -> PredictionOutput:
 	)
 
 
+@app.get('/')
+def root():
+	return {
+		'status': 'ok',
+		'service': 'CryoSphere AI Service',
+		'version': '1.0.0',
+		'endpoints': {
+			'health': '/health',
+			'predict': '/predict',
+			'predict_batch': '/predict-batch',
+		},
+		'model_status': 'loaded' if MODEL is not None else 'failed',
+	}
+
+
 @app.get('/health')
 def health_check():
 	return {
